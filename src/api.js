@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000/api";
+const API_URL = "https://agriconnect-ai-53pu.onrender.com/api";
 
 // CROPS
 
