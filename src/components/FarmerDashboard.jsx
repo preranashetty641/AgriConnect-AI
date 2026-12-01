@@ -264,18 +264,15 @@ function MyBidsSection() {
     loadBids()
   }, [])
 
+  // FIXED BID ACCEPT / REJECT FUNCTION
   async function handleBidAction(bidId, status) {
     try {
       setUpdatingId(bidId)
       setError('')
 
-      const updatedBid = await updateBid(bidId, status)
+      await updateBid(bidId, { status })
 
-      setBids(current =>
-        current.map(bid =>
-          bid.id === updatedBid.id ? updatedBid : bid
-        )
-      )
+      await loadBids()
     } catch (err) {
       setError(err.message || 'Could not update bid.')
     } finally {
